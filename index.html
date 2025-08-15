@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recipe Finder - Home</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>🍽 Welcome to Recipe Finder</header>
+
+    <h2>Select a Category</h2>
+    <div class="category-list">
+        <button onclick="goToSearch('Seafood')">Seafood</button>
+        <button onclick="goToSearch('Dessert')">Dessert</button>
+        <button onclick="goToSearch('Vegetarian')">Vegetarian</button>
+        <button onclick="goToSearch('Beef')">Beef</button>
+    </div>
+
+    <script>
+        function goToSearch(category) {
+            window.location.href = `search.html?category=${category}`;
+        }
+    </script>
+</body>
+</html>

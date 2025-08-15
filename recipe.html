@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recipe Details</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: #fdfdfd;
+            color: #333;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        header {
+            width: 100%;
+            background: #ff7043;
+            padding: 1rem;
+            text-align: center;
+            color: white;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .container {
+            max-width: 800px;
+            width: 90%;
+            background: white;
+            margin: 1rem auto;
+            padding: 1rem;
+            border-radius: 8px;
+            box-shadow: 0px 2px 8px rgba(0,0,0,0.1);
+        }
+
+        img {
+            width: 100%;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+        }
+
+        h2 {
+            margin-top: 0;
+            color: #ff7043;
+        }
+
+        ul {
+            padding-left: 20px;
+        }
+
+        .video-btn {
+            display: inline-block;
+            padding: 10px 15px;
+            margin-top: 1rem;
+            background: #ff7043;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+
+        .back-btn {
+            display: inline-block;
+            padding: 8px 12px;
+            margin-top: 1rem;
+            background: #555;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            header {
+                font-size: 1.2rem;
+                padding: 0.8rem;
+            }
+            .container {
+                padding: 0.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>Recipe Details</header>
+
+<div class="container" id="recipe-details">
+    <a href="index.html" class="back-btn">⬅ Back to Home</a>
+    <img id="meal-img" src="" alt="Meal Image">
+    <h2 id="meal-title"></h2>
+    <h3>Ingredients:</h3>
+    <ul id="ingredients-list"></ul>
+    <a id="video-link" class="video-btn" target="_blank">▶ Watch Video</a>
+</div>
+
+<script>
+    const params = new URLSearchParams(window.location.search);
+    const mealId = params.get("id");
+
+    fetch(`https://www.themealdb.com/api/json/v1/1/lookup.php?i=${mealId}`)
+        .then(res => res.json())
+        .then(data => {
+            const meal = data.meals[0];
+
+            document.getElementById("meal-img").src = meal.strMealThumb;
+            document.getElementById("meal-title").innerText = meal.strMeal;
+
+            let ingredientsHTML = "";
+            for (let i = 1; i <= 20; i++) {
+                const ingredient = meal[`strIngredient${i}`];
+                const measure = meal[`strMeasure${i}`];
+                if (ingredient && ingredient.trim() !== "") {
+                    ingredientsHTML += `<li>${ingredient} - ${measure}</li>`;
+                }
+            }
+            document.getElementById("ingredients-list").innerHTML = ingredientsHTML;
+
+            const videoBtn = document.getElementById("video-link");
+            videoBtn.href = meal.strYoutube;
+        });
+</script>
+
+</body>
+</html>
